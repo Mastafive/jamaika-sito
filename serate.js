@@ -7,6 +7,8 @@
   - format: "JMB Selectors", "RADIO JMB", "Evento speciale"...
   - genere: facoltativo
   - link: post Instagram della serata (facoltativo)
+  - diretta: solo per RADIO JMB, orario dello stream su Mixcloud Live,
+    es. diretta: { inizio: "21:00", fine: "00:30" }. Se manca vale l'orario in config.js
 */
 window.SERATE = [
   {
@@ -22,6 +24,7 @@ window.SERATE = [
     titolo: "Gabriele Goduti",
     format: "RADIO JMB",
     genere: "Electro, minimal, house",
+    diretta: { inizio: "20:30", fine: "01:00" },
     testo: "Secondo appuntamento di RADIO JMB. Torinese, classe 2002, passato dai club della città e dal Futur Festival: groove ipnotici e set costruiti sulla sala.",
     link: "https://www.instagram.com/radiojmb/p/DfPzyurDu2B/"
   },

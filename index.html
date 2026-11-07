@@ -85,11 +85,19 @@
       <p>La consolle è il centro del locale. Ogni weekend DJ resident e ospiti: qui sotto il calendario, sul nostro Instagram i dettagli di ogni serata.</p>
     </div>
     <ul class="lista" id="lista-serate"></ul>
-    <div class="radio-jmb">
-      <span>Ti sei perso un set? I DJ di RADIO JMB sono su Mixcloud.</span>
-      <a class="btn btn-linea" href="https://www.mixcloud.com/radiojmb2026/" target="_blank" rel="noopener">Ascolta RADIO JMB</a>
-      <a href="https://www.instagram.com/jamaikamusicbar/" target="_blank" rel="noopener">Tutte le serate su Instagram</a>
+    <div class="radio-box" id="radio">
+      <div class="radio-testa">
+        <p class="onair" id="onair"><i></i><span>Fuori onda</span></p>
+        <h3>RADIO JMB</h3>
+        <p id="radio-testo">I set dei DJ di RADIO JMB, registrati al Jamaika. Quando siamo in diretta dal locale, la diretta si ascolta su Mixcloud Live.</p>
+        <div class="radio-mosse">
+          <a class="btn btn-mango" id="radio-live" href="https://www.mixcloud.com/live/radiojmb2026/" target="_blank" rel="noopener">Pagina della diretta</a>
+          <a href="https://www.mixcloud.com/radiojmb2026/" target="_blank" rel="noopener">Tutti i set su Mixcloud</a>
+        </div>
+      </div>
+      <iframe class="radio-player" title="RADIO JMB: set registrati su Mixcloud" width="100%" height="120" loading="lazy" allow="autoplay" src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2Fradiojmb2026%2F"></iframe>
     </div>
+    <p class="altre-serate"><a href="https://www.instagram.com/jamaikamusicbar/" target="_blank" rel="noopener">Tutte le serate su Instagram</a></p>
   </div>
 </section>
 
@@ -337,6 +345,31 @@
     const prossima=$("#prossima");
     prossima.innerHTML=`<b>${p.data===oggiISO?"Stasera":esc(fmt(pd,{weekday:"long",day:"numeric",month:"long"}))}</b> ${esc(p.titolo)}`;
     prossima.classList.remove("nascosto");
+  }
+
+  /* RADIO JMB: in diretta? Mixcloud non permette di incorporare la diretta, quindi
+     il sito la segnala e manda allo stream. Si accende da solo nelle serate RADIO JMB
+     (orario in serate.js: diretta: {inizio, fine}) oppure forzandolo in config.js. */
+  const R=C.radio||{}, adesso=new Date();
+  const minuti=s=>{const [h,m]=s.split(":").map(Number);return h*60+(m||0);};
+  const inDiretta=(()=>{
+    if(R.diretta===true) return {titolo:R.titolo||"RADIO JMB"};
+    if(R.diretta===false) return null;
+    for(const s of (window.SERATE||[])){
+      if(s.format!=="RADIO JMB") continue;
+      const fin=s.diretta||{}, ini=minuti(fin.inizio||R.inizio||"20:30"), fine=minuti(fin.fine||R.fine||"01:00");
+      const [y,m,g]=s.data.split("-").map(Number), base=new Date(y,m-1,g).getTime();
+      const da=base+ini*6e4, a=base+(fine<=ini?fine+1440:fine)*6e4;
+      if(adesso>=da&&adesso<a) return s;
+    }
+    return null;
+  })();
+  if(inDiretta){
+    const box=$("#radio"); box.classList.add("live");
+    $("#radio-live").textContent="Ascolta la diretta";
+    $("#onair span").textContent="In diretta ora";
+    $("#radio-testo").textContent=`${inDiretta.titolo} sta suonando adesso dalla consolle del Jamaika. Premi il bottone e ascolta la diretta su Mixcloud Live.`;
+    const pr=$("#prossima"); pr.href="#radio"; pr.innerHTML=`<b>In diretta</b> RADIO JMB · ${esc(inDiretta.titolo)}`; pr.classList.remove("nascosto");
   }
 
   /* modulo prenotazione */
