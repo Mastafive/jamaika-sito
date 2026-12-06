@@ -59,7 +59,6 @@ window.SERATE = [
     format: "JMB Selectors",
     genere: "Urban, open format",
     testo: "Dagli anni '80 al reggaeton, passando per house, dancehall, moombahton e shatta. Si balla dall'inizio alla fine.",
-    grafica: "assets/serate/2026-11-21-dj-oss.jpg",
     link: "https://www.instagram.com/jamaikamusicbar/p/DfSmLOcAggz/"
   },
   {
@@ -68,8 +67,7 @@ window.SERATE = [
     format: "JMB Selectors",
     genere: "Open hip hop, threestyles",
     orario: "dalle 22:00",
-    testo: "Groove da club tra elettronica, funk e ritmi moderni, con le radici ben piantate nell'hip hop.",
-    grafica: "assets/serate/2026-11-27-dj-threenotes.jpg"
+    testo: "Groove da club tra elettronica, funk e ritmi moderni, con le radici ben piantate nell'hip hop."
   },
   {
     data: "2026-12-10",
@@ -85,8 +83,7 @@ window.SERATE = [
     data: "2026-12-11",
     titolo: "Dat Shot: Mene & Kuma",
     format: "JMB Selectors",
-    testo: "Doppia consolle per il venerdì del Jamaika.",
-    grafica: "assets/serate/2026-12-11-dat-shot-mene-kuma.jpg"
+    testo: "Doppia consolle per il venerdì del Jamaika."
   },
   {
     data: "2026-12-12",
