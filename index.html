@@ -380,7 +380,7 @@
       const quando=oggiS?"Stasera":(passata?"Passata · ":"")+fmt(d,{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"");
       const idx=serate.indexOf(s);
       return `<figure class="slide${passata?" passata":""}">
-        <div class="cornice" style="--img:url('${esc(new URL(s.grafica,location.href).href)}')"><img src="${esc(s.grafica)}" alt="Locandina: ${esc(s.titolo)}, ${esc(fmt(d,{weekday:"long",day:"numeric",month:"long"}))}" loading="lazy" onerror="this.closest('.slide').remove()"></div>
+        <div class="cornice" style="--img:url('${esc(new URL(s.grafica,location.href).href)}')"><img src="${esc(s.grafica)}" alt="Locandina: ${esc(s.titolo)}, ${esc(fmt(d,{weekday:"long",day:"numeric",month:"long"}))}" loading="lazy" onerror="const g=this.closest('.galleria');this.closest('.slide').remove();if(g&&!g.querySelector('.slide'))g.classList.add('nascosto')"></div>
         <figcaption><span class="quando">${esc(quando)}</span><b>${esc(s.titolo)}</b><span class="fmt">${esc(s.format)}</span>
         ${!passata?`<a class="btn btn-mango" href="#prenota" data-serata="${idx}">Prenota</a>`:""}</figcaption>
       </figure>`;}).join("");
