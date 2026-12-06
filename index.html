@@ -39,18 +39,26 @@
       <svg aria-hidden="true"><use href="#mark"/></svg>
       <span>Jamaika</span>
     </a>
-    <nav class="nav" aria-label="Sezioni">
-      <a href="#serate">Serate</a>
-      <a href="#sconto">Sconto 20%</a>
-      <a href="#trovi">Cosa trovi</a>
-      <a href="#dove">Orari e indirizzo</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" id="menu-btn"><span></span><span></span><span></span><b class="sr">Menù</b></button>
+    <nav class="nav" id="menu" aria-label="Sezioni">
+      <a href="index.html#serate">Serate</a>
+      <div class="sotto">
+        <a href="foto.html" class="sotto-btn" aria-haspopup="true">Foto</a>
+        <div class="sotto-menu">
+          <a href="foto.html#serate-passate">Serate passate</a>
+          <a href="foto.html#amici-eventi">Amici ed eventi</a>
+        </div>
+      </div>
+      <a href="index.html#sconto">Sconto 20%</a>
+      <a href="index.html#trovi">Cosa trovi</a>
+      <a href="index.html#dove">Orari e indirizzo</a>
     </nav>
     <div class="social-top" aria-label="I nostri social">
       <a href="https://www.instagram.com/jamaikamusicbar/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#ig"/></svg></a>
       <a href="https://www.facebook.com/jamaikamusicbar" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#fb"/></svg></a>
       <a href="https://www.mixcloud.com/radiojmb2026/" target="_blank" rel="noopener" aria-label="RADIO JMB su Mixcloud"><svg aria-hidden="true"><use href="#mc"/></svg></a>
     </div>
-    <a class="btn btn-mango" href="#prenota">Prenota<span class="lungo"> un tavolo</span></a>
+    <a class="btn btn-mango" href="#prenota">Prenota<span class="lungo">&nbsp;un tavolo</span></a>
   </div>
 </header>
 
@@ -76,6 +84,20 @@
     </div>
     <a class="prossima nascosto" id="prossima" href="#serate"></a>
   </div>
+</section>
+
+<section class="galleria nascosto" id="galleria" aria-labelledby="t-galleria">
+  <div class="wrap">
+    <div class="galleria-testa">
+      <h2 id="t-galleria">In consolle</h2>
+      <div class="frecce">
+        <button type="button" class="freccia" id="g-prec" aria-label="Locandina precedente">‹</button>
+        <button type="button" class="freccia" id="g-succ" aria-label="Locandina successiva">›</button>
+      </div>
+    </div>
+  </div>
+  <div class="nastro" id="nastro" tabindex="0" aria-label="Locandine delle serate"></div>
+  <div class="wrap"><p class="galleria-piede"><a href="foto.html#serate-passate">Le serate passate sono in Foto</a></p></div>
 </section>
 
 <section class="serate" id="serate" aria-labelledby="t-serate">
@@ -278,6 +300,7 @@
 <a class="wa-fisso js-wa" href="https://wa.me/393713807368" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
 <script src="serate.js"></script>
+<script src="assets/comune.js"></script>
 <script>
 (function(){
   const C = window.JMB_CONFIG;
@@ -345,6 +368,29 @@
     const prossima=$("#prossima");
     prossima.innerHTML=`<b>${p.data===oggiISO?"Stasera":esc(fmt(pd,{weekday:"long",day:"numeric",month:"long"}))}</b> ${esc(p.titolo)}`;
     prossima.classList.remove("nascosto");
+  }
+
+  /* gallery locandine: serate in arrivo + quelle dei 14 giorni passati */
+  const QUATTORDICI=14*864e5, oggiD=daISO(oggiISO);
+  const inGalleria=(window.SERATE||[]).filter(s=>s.grafica&&(oggiD-daISO(s.data))<=QUATTORDICI).sort((a,b)=>a.data.localeCompare(b.data));
+  if(inGalleria.length){
+    const nastro=$("#nastro");
+    nastro.innerHTML=inGalleria.map(s=>{
+      const d=daISO(s.data), passata=s.data<oggiISO, oggiS=s.data===oggiISO;
+      const quando=oggiS?"Stasera":(passata?"Passata · ":"")+fmt(d,{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"");
+      const idx=serate.indexOf(s);
+      return `<figure class="slide${passata?" passata":""}">
+        <div class="cornice" style="--img:url('${esc(new URL(s.grafica,location.href).href)}')"><img src="${esc(s.grafica)}" alt="Locandina: ${esc(s.titolo)}, ${esc(fmt(d,{weekday:"long",day:"numeric",month:"long"}))}" loading="lazy" onerror="this.closest('.slide').remove()"></div>
+        <figcaption><span class="quando">${esc(quando)}</span><b>${esc(s.titolo)}</b><span class="fmt">${esc(s.format)}</span>
+        ${!passata?`<a class="btn btn-mango" href="#prenota" data-serata="${idx}">Prenota</a>`:""}</figcaption>
+      </figure>`;}).join("");
+    $("#galleria").classList.remove("nascosto");
+    const passo=()=>Math.max(280,nastro.clientWidth*.8);
+    $("#g-prec").onclick=()=>nastro.scrollBy({left:-passo(),behavior:"smooth"});
+    $("#g-succ").onclick=()=>nastro.scrollBy({left:passo(),behavior:"smooth"});
+    nastro.addEventListener("click",e=>{const a=e.target.closest("[data-serata]");if(a&&a.dataset.serata!=="-1")scegliSerata(a.dataset.serata);});
+    /* parte dalla prima serata in arrivo */
+    requestAnimationFrame(()=>{const p=nastro.querySelector(".slide:not(.passata)");if(p)nastro.scrollLeft=p.offsetLeft-nastro.offsetLeft-20;});
   }
 
   /* RADIO JMB: in diretta? Mixcloud non permette di incorporare la diretta, quindi

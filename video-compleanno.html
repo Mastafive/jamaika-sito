@@ -62,13 +62,26 @@
       <svg aria-hidden="true"><use href="#mark"/></svg>
       <span>Jamaika</span>
     </a>
-    <nav class="nav" aria-label="Sezioni"><a href="index.html#serate">Serate</a><a href="index.html#dove">Orari e indirizzo</a></nav>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" id="menu-btn"><span></span><span></span><span></span><b class="sr">Menù</b></button>
+    <nav class="nav" id="menu" aria-label="Sezioni">
+      <a href="index.html#serate">Serate</a>
+      <div class="sotto">
+        <a href="foto.html" class="sotto-btn" aria-haspopup="true">Foto</a>
+        <div class="sotto-menu">
+          <a href="foto.html#serate-passate">Serate passate</a>
+          <a href="foto.html#amici-eventi">Amici ed eventi</a>
+        </div>
+      </div>
+      <a href="index.html#sconto">Sconto 20%</a>
+      <a href="index.html#trovi">Cosa trovi</a>
+      <a href="index.html#dove">Orari e indirizzo</a>
+    </nav>
     <div class="social-top" aria-label="I nostri social">
       <a href="https://www.instagram.com/jamaikamusicbar/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#ig"/></svg></a>
       <a href="https://www.facebook.com/jamaikamusicbar" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#fb"/></svg></a>
       <a href="https://www.mixcloud.com/radiojmb2026/" target="_blank" rel="noopener" aria-label="RADIO JMB su Mixcloud"><svg aria-hidden="true"><use href="#mc"/></svg></a>
     </div>
-    <a class="btn btn-mango" href="index.html#prenota">Prenota<span class="lungo"> un tavolo</span></a>
+    <a class="btn btn-mango" href="index.html#prenota">Prenota<span class="lungo">&nbsp;un tavolo</span></a>
   </div>
 </header>
 
@@ -156,6 +169,7 @@
 
 <a class="wa-fisso" href="https://wa.me/393713807368" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
+<script src="assets/comune.js"></script>
 <script>
 (function(){
   const C=window.JMB_CONFIG, $=s=>document.querySelector(s);
