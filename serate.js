@@ -45,6 +45,14 @@ window.SERATE = [
     link: "https://www.instagram.com/jamaikamusicbar/p/DedWs6HgpPr/"
   },
   {
+    data: "2026-11-14",
+    titolo: "DJ OSS",
+    format: "JMB Selectors",
+    genere: "Urban, open format",
+    testo: "Dagli anni '80 al reggaeton, passando per house, dancehall, moombahton e shatta. Si balla dall'inizio alla fine.",
+    grafica: "assets/serate/2026-11-14-dj-oss.jpg"
+  },
+  {
     data: "2026-11-19",
     titolo: "West Coast Party",
     format: "Evento speciale",
@@ -67,7 +75,17 @@ window.SERATE = [
     format: "JMB Selectors",
     genere: "Open hip hop, threestyles",
     orario: "dalle 22:00",
-    testo: "Groove da club tra elettronica, funk e ritmi moderni, con le radici ben piantate nell'hip hop."
+    testo: "Groove da club tra elettronica, funk e ritmi moderni, con le radici ben piantate nell'hip hop.",
+    grafica: "assets/serate/2026-11-27-dj-threenotes.jpg"
+  },
+  {
+    data: "2026-12-04",
+    titolo: "DJ YNOTGG",
+    format: "JMB Selectors",
+    genere: "Urban house, elettronica",
+    testo: "Dopo anni passati sul dancefloor, Whynotgigi passa dietro la consolle: tech house, elettronica e un pizzico di hip hop, quando i bpm cominciano a salire.",
+    grafica: "assets/serate/2026-12-04-ynotgg.jpg",
+    link: "https://www.instagram.com/p/DgiRJOZgpf1/"
   },
   {
     data: "2026-12-10",
@@ -83,7 +101,9 @@ window.SERATE = [
     data: "2026-12-11",
     titolo: "Dat Shot: Mene & Kuma",
     format: "JMB Selectors",
-    testo: "Doppia consolle per il venerdì del Jamaika."
+    genere: "Reggae, dancehall",
+    testo: "Dat Shot in consolle con Mene & Kuma: doppio set reggae e dancehall per il venerdì del Jamaika.",
+    grafica: "assets/serate/2026-12-11-dat-shot-mene-kuma.jpg"
   },
   {
     data: "2026-12-12",
