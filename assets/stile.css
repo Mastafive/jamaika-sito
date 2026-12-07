@@ -218,12 +218,12 @@ footer summary{cursor:pointer;font-weight:700}
 @media (max-width:480px){.lungo{display:none}}
 
 /* ---------- RADIO JMB ---------- */
-.radio-box{margin-top:46px;display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center;padding:28px;border-radius:var(--r-box);background:var(--giungla)}
+.radio-box{margin-top:46px;display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center;padding:28px;border-radius:var(--r-box);background:var(--giungla)}
 .radio-box h3{font-size:clamp(2.6rem,5vw,3.8rem);margin:.1em 0 .2em}
 .radio-box p{margin:0 0 14px;max-width:46ch}
 .radio-mosse{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 .radio-mosse a:not(.btn){font-weight:600}
-.radio-player{border:0;border-radius:14px;background:#1b1b1b;min-height:120px}
+.radio-player{border:0;border-radius:14px;background:#1b1b1b;width:100%;height:400px}
 .onair{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;padding:.35em .8em;border-radius:var(--r-pill);background:rgba(245,230,196,.12)}
 .onair i{width:10px;height:10px;border-radius:50%;background:rgba(245,230,196,.45)}
 .radio-box:not(.live) #radio-live{background:transparent;color:var(--sabbia);box-shadow:inset 0 0 0 2px var(--sabbia)}
