@@ -36,10 +36,10 @@
 .prod{display:flex;flex-direction:column;background:var(--sabbia);color:var(--inchiostro);border-radius:18px;overflow:hidden}
 .prod .foto{position:relative;aspect-ratio:1;background:#fff;display:grid;place-items:center}
 .prod .foto img{width:86%;height:86%;object-fit:contain}
-.prod .bollo{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
-.prod .bollo span{font:800 .72rem/1 var(--testo);text-transform:uppercase;letter-spacing:.05em;padding:.45em .7em;border-radius:var(--r-pill);background:var(--papaya);color:#fff}
-.prod .bollo .n{background:var(--foglia)}
-.prod .bollo .u{background:var(--inchiostro)}
+.prod .etich{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
+.prod .etich span{font:800 .72rem/1 var(--testo);text-transform:uppercase;letter-spacing:.05em;padding:.45em .7em;border-radius:var(--r-pill);background:var(--papaya);color:#fff}
+.prod .etich .n{background:var(--foglia)}
+.prod .etich .u{background:var(--inchiostro)}
 .prod .corpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
 .prod h3{font:800 1rem/1.25 var(--testo);text-transform:none;letter-spacing:0;margin:0}
 .prezzo{display:flex;align-items:baseline;gap:10px;margin-top:auto}
@@ -217,10 +217,10 @@
     if(x.c.includes("usato")||/usat|esposizione/i.test(x.n))b.push('<span class="u">Usato / esposizione</span>');
     const msg=`Ciao! Dal DJ POINT SHOP del Jamaika vorrei ordinare: ${x.n} (${eur(x.p)}). È disponibile?`;
     return `<article class="prod">
-      <div class="foto"><img src="https://www.musiclife.it/content/images/thumbs/${esc(x.i)}" alt="${esc(x.n)}" loading="lazy"><div class="bollo">${b.join("")}</div></div>
+      <div class="foto"><img src="https://www.musiclife.it/content/images/thumbs/${esc(x.i)}" alt="${esc(x.n)}" loading="lazy"><div class="etich">${b.join("")}</div></div>
       <div class="corpo"><h3>${esc(x.n)}</h3>
         <div class="prezzo"><b>${eur(x.p)}</b>${x.o?`<s>${eur(x.o)}</s>`:""}</div>
-        <div class="tasti"><a class="btn btn-wa" href="${wa(msg)}" target="_blank" rel="noopener">Ordina su WhatsApp</a><a class="btn scheda-ml" href="https://www.musiclife.it/${esc(x.s)}" target="_blank" rel="noopener" aria-label="Scheda di ${esc(x.n)} su musiclife.it">Scheda</a></div>
+        <div class="tasti"><a class="btn btn-wa" href="${wa(msg)}" target="_blank" rel="noopener" aria-label="Ordina ${esc(x.n)} su WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg>Ordina</a><a class="btn scheda-ml" href="https://www.musiclife.it/${esc(x.s)}" target="_blank" rel="noopener" aria-label="Scheda di ${esc(x.n)} su musiclife.it">Scheda</a></div>
       </div></article>`;
   };
 
