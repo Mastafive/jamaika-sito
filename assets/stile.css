@@ -344,3 +344,7 @@ footer summary{cursor:pointer;font-weight:700}
 .pagina-legale th{color:var(--mango)}
 .aggiornata{font-size:.9rem;opacity:.65}
 .cookie [hidden],.blocco-esterno[hidden]{display:none!important}
+/* menù con 6 voci: niente a capo tra 900 e 1260 px */
+.nav a{white-space:nowrap}
+@media (min-width:901px) and (max-width:1260px){.nav{gap:16px}.nav a{font-size:.9rem}.social-top{display:none}.top .wrap{gap:14px}}
+@media (min-width:901px) and (max-width:1060px){.top .btn-mango .lungo{display:none}}
