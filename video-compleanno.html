@@ -8,9 +8,6 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#06261D">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <link rel="stylesheet" href="assets/stile.css">
 <style>
@@ -147,8 +144,9 @@
         </div>
 
         <div class="blocco">
-          <label class="consenso"><input type="checkbox" id="v-ok" required><span>Le persone nelle foto e nei video sono d'accordo a comparire nel video proiettato al Jamaika. Ho letto l'<a href="index.html#privacy">informativa privacy</a>.</span></label>
-          <label class="consenso"><input type="checkbox" id="v-social" name="social" value="sì"><span>Potete pubblicare il video anche sui social del Jamaika (facoltativo).</span></label>
+          <label class="consenso"><input type="checkbox" id="v-ok" required><span>Le persone nelle foto e nei video sono d'accordo a comparire nel video proiettato al Jamaika. Per i minori di 14 anni ho il consenso di chi ne ha la responsabilità genitoriale. Ho letto l'<a href="privacy.html#video">informativa privacy</a>.</span></label>
+          <label class="consenso"><input type="checkbox" id="v-social" name="social" value="sì"><span>Potete pubblicare il video anche sui social del Jamaika (facoltativo, si può revocare quando vuoi).</span></label>
+          <p class="aiuto">Foto e video li usiamo solo per il video della festa e li cancelliamo entro 30 giorni dalla serata.</p>
           <p class="errore" id="err-video" role="alert"></p>
           <button class="btn btn-scuro" type="submit" id="v-invia">Invia foto e informazioni</button>
           <div class="nascosto" id="v-carica">
@@ -167,6 +165,17 @@
     </div>
   </div>
 </main>
+
+<footer>
+  <div class="wrap">
+    <svg class="logo-pie" viewBox="0 0 1400 1217" role="img" aria-label="Jamaika Music Bar"><use href="#logo"/></svg>
+    <div><p>Jamaika Music Bar · Via Aldo Moro 8, Pianezza (TO)</p></div>
+    <div class="legal">
+      <p class="dati-societa">Jamaika Music Bar è un locale di MAS S.r.l. · Sede legale: Via Vela 42, 10128 Torino · Locale: Via Aldo Moro 8, 10044 Pianezza (TO) · P.IVA e C.F. 11336420010 · REA TO-1205320 · Capitale sociale 10.000 € interamente versato · PEC <a href="mailto:j.mastrocinque@pec.it">j.mastrocinque@pec.it</a></p>
+      <p class="link-legali"><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a><button type="button" data-preferenze-cookie>Preferenze cookie</button><a href="accessibilita.html">Accessibilità</a><span>© <span id="anno">2026</span> MAS S.r.l.</span></p>
+    </div>
+  </div>
+</footer>
 
 <a class="wa-fisso" href="https://wa.me/393713807368" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
@@ -286,7 +295,5 @@
   });
 })();
 </script>
-<!-- Metricool: conteggio visite -->
-<img src="https://tracker.metricool.com/c3po.jpg?hash=57b6ebbe3317fa2c335d9f9233f6a6b6" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none" aria-hidden="true"/>
 </body>
 </html>

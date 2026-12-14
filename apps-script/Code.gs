@@ -14,6 +14,12 @@
 const NOTIFICA_A = "info@jamaikamusicbar.com";       // chi riceve gli avvisi
 const NOME_LOCALE = "Jamaika Music Bar";
 const CARTELLA_VIDEO = "JMB - Video compleanni";      // cartella Drive (creata se non esiste)
+const CONSENSO_ = "sì, dal sito (informativa del 14/12/2026)";
+
+/* Tempi di conservazione scritti nell'informativa privacy (privacy.html) */
+const GIORNI_NOTE = 7;          // note della prenotazione (allergie) cancellate 7 giorni dopo la serata
+const MESI_PRENOTAZIONI = 12;   // righe di prenotazione cancellate dopo 12 mesi
+const GIORNI_VIDEO = 30;        // cartelle dei video compleanno nel cestino 30 giorni dopo la festa
 
 function doPost(e) {
   let p = {};
@@ -84,13 +90,13 @@ function salvaIscritto_(p) {
     const e2 = String(righe[i][7] || normEmail_(righe[i][2]));
     const t2 = String(righe[i][8] || normTel_(righe[i][3]));
     if ((e2 && e2 === kEmail) || (t2 && t2 === kTel)) {
-      sh.appendRow([new Date(), nome, email, "'" + tel, "NEGATO: già iscritto (riga " + (i + 1) + ")", "", "sì, dal sito", kEmail, "'" + kTel]);
+      sh.appendRow([new Date(), nome, email, "'" + tel, "NEGATO: già iscritto (riga " + (i + 1) + ")", "", CONSENSO_, kEmail, "'" + kTel]);
       return { ok: true, duplicato: true };
     }
   }
 
   const codice = nuovoCodice_(righe);
-  sh.appendRow([new Date(), nome, email, "'" + tel, codice, "", "sì, dal sito", kEmail, "'" + kTel]);
+  sh.appendRow([new Date(), nome, email, "'" + tel, codice, "", CONSENSO_, kEmail, "'" + kTel]);
   MailApp.sendEmail({
     to: email,
     name: NOME_LOCALE,
@@ -100,8 +106,10 @@ function salvaIscritto_(p) {
       "<p>ecco il tuo codice: <b style='font-size:22px'>" + codice + "</b></p>" +
       "<p>Vale il 20% di sconto una sola volta, la prima volta che vieni al Jamaika in compagnia " +
       "(basta anche un solo amico). Mostralo in cassa prima di pagare.</p>" +
-      "<p>Viale Aldo Moro 8, Pianezza (TO) · WhatsApp 371 380 7368</p>" +
-      "<p style='color:#888;font-size:12px'>Per cancellarti rispondi a questa email con \"cancellami\".</p>"
+      "<p>Via Aldo Moro 8, Pianezza (TO) · WhatsApp 371 380 7368</p>" +
+      "<p style='color:#888;font-size:12px'>Ricevi questa email perché ti sei iscritto alla newsletter sul sito del Jamaika. " +
+      "Per cancellarti rispondi \"cancellami\" o scrivi a " + NOTIFICA_A + ". Informativa: https://mastafive.github.io/jamaika-sito/privacy.html<br>" +
+      "MAS S.r.l. · Via Vela 42, 10128 Torino · P.IVA 11336420010</p>"
   });
   return { ok: true, duplicato: false, codice: codice };
 }
@@ -239,4 +247,35 @@ function telefonoWa_(t) {
 
 function risposta_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+
+/* ---------------- PULIZIA AUTOMATICA (tempi di conservazione) ----------------
+ * Esegui una volta installaPulizia() dall'editor: crea un attivatore che gira ogni notte. */
+
+function installaPulizia() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === "pulizia").forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger("pulizia").timeBased().everyDays(1).atHour(5).create();
+}
+
+function pulizia() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const oggi = new Date();
+  const sh = ss.getSheetByName("Prenotazioni");
+  if (sh && sh.getLastRow() > 1) {
+    const v = sh.getDataRange().getValues();
+    for (let i = v.length - 1; i >= 1; i--) {
+      const ricevuta = new Date(v[i][0]);
+      const giorno = new Date(String(v[i][1]));
+      if (!isNaN(ricevuta) && (oggi - ricevuta) > MESI_PRENOTAZIONI * 30.5 * 864e5) { sh.deleteRow(i + 1); continue; }
+      if (!isNaN(giorno) && (oggi - giorno) > GIORNI_NOTE * 864e5 && v[i][10]) sh.getRange(i + 1, 11).setValue("");
+    }
+  }
+  const it = cartellaVideo_().getFolders();
+  while (it.hasNext()) {
+    const c = it.next();
+    const m = c.getName().match(/^(\d{4}-\d{2}-\d{2})/);
+    const festa = m ? new Date(m[1]) : c.getDateCreated();
+    if ((oggi - festa) > GIORNI_VIDEO * 864e5) c.setTrashed(true);
+  }
 }

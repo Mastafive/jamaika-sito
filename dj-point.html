@@ -7,9 +7,6 @@
 <meta name="description" content="DJ POINT SHOP del Jamaika Music Bar di Pianezza: consolle, giradischi, casse, luci e studio. Official reseller Music Life. Ordini su WhatsApp.">
 <meta name="theme-color" content="#06261D">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <link rel="stylesheet" href="assets/stile.css">
 <style>
@@ -47,7 +44,8 @@
 .prezzo s{opacity:.55;font-size:.95rem}
 .prod .tasti{display:flex;gap:8px}
 .prod .tasti a{flex:1;justify-content:center;padding:.75em .8em;font-size:.9rem}
-.prod .tasti .scheda-ml{flex:0 0 auto;border:2px solid var(--inchiostro);color:var(--inchiostro);background:none}
+.prod .ritiro{display:inline-flex;align-items:center;gap:.4em;font:700 .88rem var(--testo);color:var(--foglia);align-self:flex-start}
+.prod .ritiro svg{width:1.1em;height:1.1em}
 .altri{display:block;margin:28px auto 0}
 .come{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:70px}
 .come h2{grid-column:1/-1;font-size:clamp(2.6rem,6vw,4.4rem)}
@@ -116,8 +114,9 @@
         <p class="reseller">official reseller MUSIC LIFE</p>
       </div>
       <div class="intro">
-        <p>Consolle, giradischi, mixer, casse, luci e attrezzatura da studio del catalogo Music Life, il DJ Point &amp; Service di Torino. Scegli qui, scrivici su WhatsApp e ti seguiamo noi: prezzo, disponibilità, ritiro al Jamaika o spedizione.</p>
+        <p>Consolle, giradischi, mixer, casse, luci e attrezzatura da studio del catalogo Music Life, il DJ Point &amp; Service di Torino. Scegli qui e compri direttamente sul sito di Music Life. Se vuoi, il pacco lo ritiri al Jamaika.</p>
         <div class="azioni">
+          <a class="btn btn-mango" href="https://www.musiclife.it/" target="_blank" rel="noopener">Vai al negozio Music Life</a>
           <a class="btn btn-wa" href="#" data-wa="Ciao! Vorrei informazioni dal DJ POINT SHOP del Jamaika."><svg aria-hidden="true"><use href="#wa"/></svg>Chiedi su WhatsApp</a>
           <a class="btn btn-linea" href="#come">Come funziona</a>
         </div>
@@ -150,7 +149,6 @@
           <option value="">In evidenza</option>
           <option value="su">Prezzo più basso</option>
           <option value="giu">Prezzo più alto</option>
-          <option value="sconto">Sconto più alto</option>
         </select>
       </div>
     </div>
@@ -160,9 +158,9 @@
 
     <section class="come" id="come" aria-labelledby="t-come">
       <h2 id="t-come">Come funziona</h2>
-      <div class="passo"><b>1</b><p>Scegli il prodotto e premi <strong>Ordina su WhatsApp</strong>: il messaggio parte già con nome e prezzo.</p></div>
-      <div class="passo"><b>2</b><p>Ti confermiamo disponibilità e prezzo finale. Possiamo proporti anche permuta, rate o un bundle.</p></div>
-      <div class="passo"><b>3</b><p>Ritiri al Jamaika, in Viale Aldo Moro 8 a Pianezza, oppure lo ricevi a casa in 24/48 ore.</p></div>
+      <div class="passo"><b>1</b><p>Scegli il prodotto e premi <strong>Compra su Music Life</strong>: si apre la sua pagina sul sito di Music Life.</p></div>
+      <div class="passo"><b>2</b><p>Ordini e paghi su musiclife.it. Prezzo finale, fattura, spedizione, recesso e garanzia sono di Music Life.</p></div>
+      <div class="passo"><b>3</b><p>Vuoi ritirarlo al Jamaika, in Via Aldo Moro 8 a Pianezza? Premi <strong>Ritiro al Jamaika</strong> e mandaci il numero d'ordine su WhatsApp: ti avvisiamo quando è arrivato.</p></div>
     </section>
 
     <section class="negozio" aria-labelledby="t-ml">
@@ -173,20 +171,24 @@
         <p>Dal martedì al sabato, 10:00–12:30 e 15:30–19:00</p>
       </div>
       <div>
-        <p>Il Jamaika è rivenditore ufficiale Music Life: stessi prezzi e stessa garanzia del negozio, con il vantaggio di parlarne con noi al bancone o in consolle.</p>
+        <p>Il Jamaika è rivenditore ufficiale Music Life: questa pagina è una vetrina del suo catalogo e il locale fa da punto di ritiro. Gli acquisti si fanno sul sito di Music Life.</p>
         <p><a class="btn btn-mango" href="https://www.musiclife.it/" target="_blank" rel="noopener">Catalogo completo su musiclife.it</a></p>
       </div>
     </section>
 
-    <p class="nota-prezzi">Prezzi in euro IVA inclusa presi dal catalogo Music Life il <span id="agg"></span>. Prezzi e disponibilità possono cambiare: te li confermiamo su WhatsApp prima dell'ordine. Foto dei prodotti © Music Life e dei rispettivi marchi.</p>
+    <p class="nota-prezzi"><strong>Venditore:</strong> Music Life di Giuliano Capello, Corso G. Agnelli 90/B, Torino, P.IVA 09539780016, <a href="mailto:info@musiclife.it">info@musiclife.it</a>. Il contratto di vendita si conclude con Music Life sul suo sito e alle sue condizioni di vendita, compresi diritto di recesso e garanzia legale. MAS S.r.l. (Jamaika Music Bar) non vende i prodotti e non riceve pagamenti per conto di Music Life.</p>
+    <p class="nota-prezzi">Prezzi in euro IVA inclusa letti sul catalogo Music Life il <span id="agg"></span>. Vale il prezzo indicato su musiclife.it al momento dell'ordine. Foto dei prodotti © Music Life e dei rispettivi marchi.</p>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
     <svg class="logo-pie" viewBox="0 0 1400 1217" role="img" aria-label="Jamaika Music Bar"><use href="#logo"/></svg>
-    <div><p>Jamaika Music Bar · Viale Aldo Moro 8, Pianezza (TO)</p></div>
-    <p class="legal">© <span id="anno">2026</span> MAS S.r.l. · P.IVA 11336420010</p>
+    <div><p>Jamaika Music Bar · Via Aldo Moro 8, Pianezza (TO)</p></div>
+    <div class="legal">
+      <p class="dati-societa">Jamaika Music Bar è un locale di MAS S.r.l. · Sede legale: Via Vela 42, 10128 Torino · Locale: Via Aldo Moro 8, 10044 Pianezza (TO) · P.IVA e C.F. 11336420010 · REA TO-1205320 · Capitale sociale 10.000 € interamente versato · PEC <a href="mailto:j.mastrocinque@pec.it">j.mastrocinque@pec.it</a></p>
+      <p class="link-legali"><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a><button type="button" data-preferenze-cookie>Preferenze cookie</button><a href="accessibilita.html">Accessibilità</a><span>© <span id="anno">2026</span> MAS S.r.l.</span></p>
+    </div>
   </div>
 </footer>
 
@@ -207,20 +209,20 @@
   $("#agg").textContent=window.SHOP_AGGIORNATO||"";
   document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener";});
 
-  const P=(window.SHOP||[]).map((x,i)=>({...x,ord:i,sc:x.o?Math.round((1-x.p/x.o)*100):0,ricerca:(x.n+" "+x.c.join(" ")).toLowerCase()}));
+  const P=(window.SHOP||[]).map((x,i)=>({...x,ord:i,ricerca:(x.n+" "+x.c.join(" ")).toLowerCase()}));
   const PASSO=24; let cat="tutto", q="", ord="", quanti=PASSO;
 
   const card=x=>{
     const b=[];
-    if(x.sc>0)b.push(`<span>-${x.sc}%</span>`);
     if(x.c.includes("novita"))b.push('<span class="n">Novità</span>');
     if(x.c.includes("usato")||/usat|esposizione/i.test(x.n))b.push('<span class="u">Usato / esposizione</span>');
-    const msg=`Ciao! Dal DJ POINT SHOP del Jamaika vorrei ordinare: ${x.n} (${eur(x.p)}). È disponibile?`;
+    const msg=`Ciao! Ho ordinato (o sto per ordinare) su musiclife.it: ${x.n}. Vorrei ritirarlo al Jamaika. Numero d'ordine: `;
     return `<article class="prod">
       <div class="foto"><img src="https://www.musiclife.it/content/images/thumbs/${esc(x.i)}" alt="${esc(x.n)}" loading="lazy"><div class="etich">${b.join("")}</div></div>
       <div class="corpo"><h3>${esc(x.n)}</h3>
-        <div class="prezzo"><b>${eur(x.p)}</b>${x.o?`<s>${eur(x.o)}</s>`:""}</div>
-        <div class="tasti"><a class="btn btn-wa" href="${wa(msg)}" target="_blank" rel="noopener" aria-label="Ordina ${esc(x.n)} su WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg>Ordina</a><a class="btn scheda-ml" href="https://www.musiclife.it/${esc(x.s)}" target="_blank" rel="noopener" aria-label="Scheda di ${esc(x.n)} su musiclife.it">Scheda</a></div>
+        <div class="prezzo"><b>${eur(x.p)}</b></div>
+        <div class="tasti"><a class="btn btn-mango" href="https://www.musiclife.it/${esc(x.s)}" target="_blank" rel="noopener" aria-label="Compra ${esc(x.n)} su Music Life">Compra su Music Life</a></div>
+        <a class="ritiro" href="${wa(msg)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Ritiro al Jamaika</a>
       </div></article>`;
   };
 
@@ -228,7 +230,6 @@
     let L=P.filter(x=>(cat==="tutto"||x.c.includes(cat))&&(!q||q.split(/\s+/).every(w=>x.ricerca.includes(w))));
     if(ord==="su")L.sort((a,b)=>a.p-b.p);
     else if(ord==="giu")L.sort((a,b)=>b.p-a.p);
-    else if(ord==="sconto")L.sort((a,b)=>b.sc-a.sc);
     $("#conta").textContent=L.length?`${L.length} prodott${L.length===1?"o":"i"}`:"";
     $("#prodotti").innerHTML=L.length?L.slice(0,quanti).map(card).join(""):'<p class="vuoto-foto">Qui non c\'è. Scrivici su WhatsApp: il catalogo Music Life è molto più grande di questa vetrina.</p>';
     $("#altri").hidden=L.length<=quanti;
@@ -246,7 +247,5 @@
   disegna();
 })();
 </script>
-<!-- Metricool: conteggio visite -->
-<img src="https://tracker.metricool.com/c3po.jpg?hash=57b6ebbe3317fa2c335d9f9233f6a6b6" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none" aria-hidden="true"/>
 </body>
 </html>

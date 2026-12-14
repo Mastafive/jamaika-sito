@@ -1,3 +1,7 @@
+/* font serviti dal sito: nessuna richiesta a Google */
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:700;font-display:swap;src:url(font/big-shoulders-display-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:900;font-display:swap;src:url(font/big-shoulders-display-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(font/bricolage-grotesque-latin-wght-normal.woff2) format("woff2-variations"),url(font/bricolage-grotesque-latin-wght-normal.woff2) format("woff2")}
 :root{
   --notte:#06261D;
   --giungla:#0F4A37;
@@ -307,3 +311,36 @@ footer summary{cursor:pointer;font-weight:700}
 .lightbox .lb-prec,.lightbox .lb-succ{position:fixed;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(245,230,196,.9);color:var(--inchiostro);font-size:1.8rem;cursor:pointer}
 .lightbox .lb-prec{left:14px}.lightbox .lb-succ{right:14px}
 .top .btn{gap:0}
+
+/* banner cookie */
+.cookie{position:fixed;left:16px;bottom:16px;z-index:90;width:min(460px,calc(100% - 32px));background:var(--inchiostro);color:var(--sabbia);border:2px solid rgba(245,230,196,.25);border-radius:20px;padding:20px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:none}
+.cookie.aperto{display:block}
+.cookie .ck-t{font:900 1.5rem/1 var(--display);text-transform:uppercase;margin:0 30px 8px 0}
+.cookie p{font-size:.95rem;margin:0 0 12px}
+.cookie a{color:var(--mango)}
+.cookie .ck-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;background:none;color:var(--sabbia);font-size:1.6rem;cursor:pointer}
+.ck-scelte{display:grid;gap:8px;margin:0 0 14px;font-size:.92rem}
+.ck-scelte label{display:flex;gap:10px;align-items:flex-start}
+.ck-scelte input{margin-top:.25em;accent-color:var(--mango)}
+.ck-tasti{display:flex;flex-wrap:wrap;gap:8px}
+.ck-tasti .btn{flex:1 1 auto;justify-content:center;padding:.8em 1em;font-size:.92rem}
+/* riquadro al posto del player finché non c'è consenso */
+.blocco-esterno{display:grid;place-items:center;text-align:center;gap:12px;min-height:220px;padding:24px;border-radius:18px;background:var(--inchiostro);border:2px dashed rgba(245,230,196,.3)}
+.blocco-esterno p{max-width:46ch;opacity:.88;margin:0}
+/* dati societari e link legali in fondo */
+.dati-societa{font-size:.82rem;opacity:.75;line-height:1.55;margin-top:8px}
+.link-legali{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;margin-top:8px}
+.link-legali a,.link-legali button{color:var(--sabbia);background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
+/* pagine legali */
+.pagina-legale{padding:130px 0 90px;background:var(--notte)}
+.pagina-legale .wrap{max-width:820px}
+.pagina-legale h1{font-size:clamp(3rem,8vw,5.6rem);margin-bottom:.2em}
+.pagina-legale h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:1.6em 0 .4em}
+.pagina-legale p,.pagina-legale li{opacity:.9;margin-bottom:.6em}
+.pagina-legale ul{padding-left:1.2em}
+.pagina-legale a{color:var(--mango)}
+.pagina-legale table{width:100%;border-collapse:collapse;margin:1em 0;font-size:.93rem}
+.pagina-legale th,.pagina-legale td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid rgba(245,230,196,.18)}
+.pagina-legale th{color:var(--mango)}
+.aggiornata{font-size:.9rem;opacity:.65}
+.cookie [hidden],.blocco-esterno[hidden]{display:none!important}

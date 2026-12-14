@@ -9,9 +9,6 @@
 <meta property="og:description" content="Musica, frutta e ottimi cocktail. Serate, prenotazioni e sconto del 20% per chi si iscrive.">
 <meta name="theme-color" content="#06261D">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <link rel="stylesheet" href="assets/stile.css">
 </head>
@@ -118,7 +115,11 @@
           <a href="https://www.mixcloud.com/radiojmb2026/" target="_blank" rel="noopener">Tutti i set su Mixcloud</a>
         </div>
       </div>
-      <iframe class="radio-player" title="RADIO JMB: set registrati su Mixcloud" width="100%" height="400" loading="lazy" allow="autoplay" src="https://player-widget.mixcloud.com/widget/iframe/?feed=%2Fradiojmb2026%2F"></iframe>
+      <div class="blocco-esterno radio-player">
+        <p>Il player è di Mixcloud: caricandolo, Mixcloud riceve il tuo indirizzo IP e può usare i suoi cookie.</p>
+        <button class="btn btn-mango" type="button" data-carica-esterni>Carica il player di RADIO JMB</button>
+      </div>
+      <iframe class="radio-player" title="RADIO JMB: set registrati su Mixcloud" width="100%" height="400" loading="lazy" allow="autoplay" hidden data-src="https://player-widget.mixcloud.com/widget/iframe/?feed=%2Fradiojmb2026%2F"></iframe>
     </div>
     <p class="altre-serate"><a href="https://www.instagram.com/jamaikamusicbar/" target="_blank" rel="noopener">Tutte le serate su Instagram</a></p>
   </div>
@@ -133,7 +134,8 @@
       <ul class="regole">
         <li>Vale una volta sola per persona, al primo passaggio in almeno due. Se email o cellulare risultano già iscritti, il codice non viene dato di nuovo.</li>
         <li>Mostra il codice in cassa prima di pagare.</li>
-        <li>Ti scriviamo solo per serate ed eventi. Ti cancelli quando vuoi.</li>
+        <li>Ti scriviamo solo per serate ed eventi. Ti cancelli quando vuoi con il link in fondo alle email o scrivendoci.</li>
+        <li>Per controllare che lo sconto sia dato una volta sola teniamo email e cellulare degli iscritti. Non è cumulabile con altre promozioni.</li>
       </ul>
     </div>
     <div class="modulo" id="box-news">
@@ -141,7 +143,7 @@
         <div class="campo"><label for="n-nome">Nome</label><input id="n-nome" name="nome" autocomplete="given-name" required></div>
         <div class="campo"><label for="n-email">Email</label><input id="n-email" name="email" type="email" autocomplete="email" required></div>
         <div class="campo"><label for="n-tel">Cellulare</label><input id="n-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required></div>
-        <label class="consenso"><input type="checkbox" id="n-ok" name="consenso" required><span>Acconsento a ricevere comunicazioni dal Jamaika Music Bar. Ho letto l'<a href="#privacy">informativa privacy</a>.</span></label>
+        <label class="consenso"><input type="checkbox" id="n-ok" name="consenso" required><span>Voglio ricevere la newsletter del Jamaika Music Bar (serate, eventi, promozioni) via email e messaggio. Ho letto l'<a href="privacy.html#newsletter">informativa privacy</a>.</span></label>
         <p class="errore" id="err-news" role="alert"></p>
         <button class="btn btn-scuro" type="submit">Iscriviti e ricevi il codice</button>
       </form>
@@ -204,7 +206,9 @@
           <div class="campo"><label for="p-nome">Nome e cognome</label><input id="p-nome" name="nome" autocomplete="name" required></div>
           <div class="campo"><label for="p-tel">Cellulare</label><input id="p-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required></div>
         </div>
-        <div class="campo"><label for="p-note">Note (allergie, senza glutine, compleanno, seggiolone…)</label><textarea id="p-note" name="note"></textarea></div>
+        <div class="campo"><label for="p-note">Note (allergie, senza glutine, compleanno, seggiolone…)</label><textarea id="p-note" name="note" aria-describedby="p-note-info"></textarea>
+          <small class="aiuto" id="p-note-info">Se ci scrivi allergie o intolleranze, le usiamo solo per questa prenotazione e per la cucina, poi le cancelliamo.</small></div>
+        <p class="aiuto">Usiamo nome e cellulare per gestire la prenotazione. <a href="privacy.html#prenotazioni">Informativa privacy</a>.</p>
         <p class="errore" id="err-pren" role="alert"></p>
         <button class="btn btn-scuro" type="submit">Invia la richiesta</button>
       </form>
@@ -251,7 +255,7 @@
   <div class="wrap">
     <div>
       <h2 id="t-dove">Orari e indirizzo</h2>
-      <p class="indirizzo">Viale Aldo Moro 8, 10044 Pianezza (TO)</p>
+      <p class="indirizzo">Via Aldo Moro 8, 10044 Pianezza (TO)</p>
       <p>Appena fuori dalla tangenziale, a cinque minuti da Torino.</p>
       <p><a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&query=Jamaika+Music+Bar+Viale+Aldo+Moro+8+Pianezza" target="_blank" rel="noopener">Apri in Google Maps</a></p>
       <div class="contatti">
@@ -282,7 +286,7 @@
   <div class="wrap">
     <svg class="logo-pie" viewBox="0 0 1400 1217" role="img" aria-label="Jamaika Music Bar"><use href="#logo"/></svg>
     <div>
-      <p>Jamaika Music Bar · Viale Aldo Moro 8, Pianezza (TO)</p>
+      <p>Jamaika Music Bar · Via Aldo Moro 8, Pianezza (TO)</p>
       <p>Non dateci 5 stelle che poi la gente ci crede.</p>
     </div>
     <div class="social">
@@ -290,11 +294,10 @@
       <a href="https://www.facebook.com/jamaikamusicbar" target="_blank" rel="noopener">Facebook</a>
       <a href="https://www.mixcloud.com/radiojmb2026/" target="_blank" rel="noopener">Mixcloud</a>
     </div>
-    <details id="privacy">
-      <summary>Informativa privacy</summary>
-      <p>Titolare del trattamento è MAS S.r.l., Viale Aldo Moro 8, 10044 Pianezza (TO), P.IVA 11336420010. I dati inseriti nei moduli (nome, email, cellulare, dettagli della prenotazione) servono solo a gestire la prenotazione richiesta e, se hai dato il consenso, a inviarti la newsletter con serate e promozioni. Non li cediamo a terzi. Per contare le visite al sito usiamo Metricool, che registra in forma anonima le pagine viste. Puoi chiedere in qualsiasi momento di vederli, correggerli o cancellarli scrivendo a info@jamaikamusicbar.com.</p>
-    </details>
-    <p class="legal">© <span id="anno">2026</span> MAS S.r.l. · P.IVA 11336420010</p>
+    <div class="legal">
+      <p class="dati-societa">Jamaika Music Bar è un locale di MAS S.r.l. · Sede legale: Via Vela 42, 10128 Torino · Locale: Via Aldo Moro 8, 10044 Pianezza (TO) · P.IVA e C.F. 11336420010 · REA TO-1205320 · Capitale sociale 10.000 € interamente versato · PEC <a href="mailto:j.mastrocinque@pec.it">j.mastrocinque@pec.it</a></p>
+      <p class="link-legali"><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a><button type="button" data-preferenze-cookie>Preferenze cookie</button><a href="accessibilita.html">Accessibilità</a><span>© <span id="anno">2026</span> MAS S.r.l.</span></p>
+    </div>
   </div>
 </footer>
 
@@ -504,7 +507,5 @@
   });
 })();
 </script>
-<!-- Metricool: conteggio visite -->
-<img src="https://tracker.metricool.com/c3po.jpg?hash=57b6ebbe3317fa2c335d9f9233f6a6b6" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none" aria-hidden="true"/>
 </body>
 </html>

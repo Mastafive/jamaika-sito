@@ -1,6 +1,6 @@
 # Sito Jamaika Music Bar
 
-Sito statico del Jamaika Music Bar (Viale Aldo Moro 8, Pianezza). Niente da installare.
+Sito statico del Jamaika Music Bar (Via Aldo Moro 8, Pianezza). Niente da installare.
 
 ## Cosa c'è dentro
 
@@ -44,3 +44,12 @@ Finché `endpoint` è vuoto: le prenotazioni passano solo da WhatsApp, il codice
 ## Pubblicare online
 
 Repo privato: GitHub Pages lo pubblica solo con GitHub Pro. Alternative gratuite: rendere il repo pubblico e attivare **Settings → Pages → Branch: main / root**, oppure collegarlo a Netlify o Cloudflare Pages. Poi si punta `jamaikamusicbar.com` lì.
+
+## Obblighi di legge (aggiornato il 14/12/2026)
+
+- Dati societari di MAS S.r.l. nel fondo di ogni pagina (sede legale, REA, capitale, PEC).
+- `privacy.html`, `cookie.html`, `accessibilita.html`: se cambiano servizi, tempi o fornitori, aggiornarle insieme.
+- Banner cookie in `assets/comune.js`: Metricool e player Mixcloud partono solo con il consenso. Un nuovo servizio esterno va aggiunto lì e nella cookie policy.
+- Font serviti da `assets/font/` (niente Google Fonts).
+- DJ POINT SHOP: vetrina, il venditore è Music Life. Niente prezzi barrati né percentuali di sconto (art. 17-bis Codice del consumo).
+- Backend: dopo l'attivazione, eseguire una volta `installaPulizia()` nell'editor di Apps Script (cancella note, prenotazioni e video secondo i tempi dell'informativa).
